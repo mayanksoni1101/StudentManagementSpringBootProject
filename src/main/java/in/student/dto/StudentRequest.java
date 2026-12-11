@@ -3,8 +3,10 @@ package in.student.dto;
 import java.time.LocalDate;
 
 import in.student.entity.Address;
+import in.student.enums.Gender;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -27,14 +29,14 @@ public record StudentRequest (
 		@Pattern(regexp = "^[0-9]{10}$" , message = "Phone number must contain excatly 10 digits...")
 		String phone ,
 		
-		@NotBlank(message = "Date Of Birth is required...")
+		@NotNull(message = "Date Of Birth is required...")
 		@Past(message = "Date Of Birth must be the past...")
 		LocalDate dob ,
 		
 		@NotBlank(message = "Gender is required...")
-		String gender,
+		Gender gender,
 		
-		@NotBlank(message = "Address is required...")
+		@NotNull(message = "Address is required...")
 		Address address
 		
 		) {}

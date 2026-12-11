@@ -45,7 +45,7 @@ public class Course {
 	@Column(name = "duration_in_months")
 	private Integer durationInMonths;
 	
-	@Column(nullable = false , precision = 10 , scale = 2)
+	@Column(nullable = false)
 	private Double fees;
 	
 	@Column(name = "max_students" , nullable = false)

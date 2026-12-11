@@ -3,7 +3,7 @@ package in.student.dto;
 import java.time.Instant;
 import java.time.LocalDate;
 
-import in.student.entity.Address;
+import in.student.enums.Gender;
 
 public record StudentResponse(
 		Long id,
@@ -11,9 +11,9 @@ public record StudentResponse(
 		String lastName,
 		String email,
 		String phone,
-		String gender,
+		Gender gender,
 		LocalDate dob,
-		Address address,
+		AddressResponse address,
 		Instant createdAt,
 		Instant updatedAt
 		) {
