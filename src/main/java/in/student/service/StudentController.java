@@ -41,25 +41,20 @@ public class StudentController {
 		return studentService.getStudentById(id);
 	}
 	
-	@PutMapping("/{id}")
-	public StudentResponse updateStudentById(@PathVariable Long id , @RequestBody StudentRequest request) {
-		Optional<Student> student =  studentService.getStudentById(id);
-		if(student.isEmpty()) {
-			throw new IllegalArgumentException("Student not found With id : " + id);
-		}
-		else {
-			return studentService.createStudent(request);
-		}
+	@PutMapping
+	public StudentResponse updateStudentById(@RequestBody Student request) {
+		return studentService.updateStudent(request);
 	}
 	
 	@DeleteMapping("/{id}")
-	public void deleteStudentById() {
-		
+	public String deleteStudentById(@PathVariable Long id) {
+		studentService.deleteStudent(id);
+		return "Student with id : " + id + " is deleted.";
 	}
 	
-	@GetMapping("/search?name=")
-	public StudentResponse fetchStudentByName() {
-		return null;
+	@GetMapping("/search/by-name")
+	public StudentResponse fetchStudentByName(@RequestParam String name) {
+		return studentService.getStudentByName(name);
 	}
 	
 }

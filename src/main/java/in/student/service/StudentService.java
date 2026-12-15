@@ -8,7 +8,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import in.student.dto.AddressRequest;
 import in.student.dto.AddressResponse;
 import in.student.dto.StudentRequest;
 import in.student.dto.StudentResponse;
@@ -76,5 +75,24 @@ public class StudentService {
 					 mapToAddressResponse(student.getAddress()) ,
 					student.getCreatedAt(),
 					student.getUpdatedAt());
+	}
+	
+	public StudentResponse updateStudent(Student student) {
+		Long id  = student.getId();
+		Optional<Student> s =  getStudentById(id);
+		if(s.isEmpty()) {
+			throw new IllegalArgumentException("Student not found With id : " + id);
+		}
+		else {
+			return null;
+		}
+	}
+	
+	public void deleteStudent(Long id) {
+		studentRepository.deleteById(id);
+	}
+	
+	public StudentResponse getStudentByName(String name) {
+		return mapToResponse(studentRepository.findByFirstName(name));
 	}
 }
