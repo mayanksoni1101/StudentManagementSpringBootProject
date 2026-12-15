@@ -84,7 +84,8 @@ public class StudentService {
 			throw new IllegalArgumentException("Student not found With id : " + id);
 		}
 		else {
-			return null;
+			studentRepository.save(student);
+			return mapToResponse(student);
 		}
 	}
 	
